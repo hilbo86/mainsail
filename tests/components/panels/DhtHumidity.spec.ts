@@ -32,7 +32,7 @@ const createStore = (status = createStatus()) =>
                 'dht_status chamber': status,
             },
         },
-        getters: { 'gui/getDatasetAdditionalSensorValue': () => () => true },
+        getters: { 'gui/getChartDataAdditionalSensorValue': () => () => true },
     })
 
 describe('DHT dashboard humidity', () => {

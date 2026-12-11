@@ -1,22 +1,10 @@
+import type { SensorStatus } from '@/types/moonraker/DevicesRPC'
+
 export interface ServerSensorState {
-    sensors: {
-        [key: string]: ServerSensorStateSensor
-    }
+    /** Sensors keyed by the sensor ID */
+    sensors: Record<string, ServerSensor>
 }
 
-export interface ServerSensorStateSensor {
+export interface ServerSensor extends SensorStatus {
     error?: string | null
-    friendly_name: string
-    id: string
-    parameter_info?: ServerSensorParameterInfo[]
-    type: string
-    values: {
-        [key: string]: number
-    }
-}
-
-export interface ServerSensorParameterInfo {
-    name: string
-    units?: string
-    [key: string]: string | undefined
 }

@@ -48,7 +48,7 @@ export default class LaserToolStatus extends Mixins(ControlMixin) {
     }
 
     get coolingActive(): boolean {
-        return this.$store.getters['printer/getMiscellaneous'].some(
+        return this.$store.getters['printer/miscellaneous'].some(
             (entry: { name: string; power: number }) => coolingControls.includes(entry.name) && entry.power > 0
         )
     }
