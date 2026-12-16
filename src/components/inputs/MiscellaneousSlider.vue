@@ -168,8 +168,7 @@ export default class MiscellaneousSlider extends Mixins(BaseMixin) {
     get formattedCurrent(): string {
         if (this.current === null || !Number.isFinite(this.current)) return '--'
 
-        const rounded =
-            (Math.sign(this.current) * Math.round((Math.abs(this.current) + Number.EPSILON) * 100)) / 100
+        const rounded = (Math.sign(this.current) * Math.round((Math.abs(this.current) + Number.EPSILON) * 100)) / 100
         const unit = this.currentUnit === null ? '' : ` ${this.currentUnit}`
         return `${rounded.toFixed(2)}${unit}`
     }

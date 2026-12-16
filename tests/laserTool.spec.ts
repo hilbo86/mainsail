@@ -52,6 +52,19 @@ describe('laser tool status presentation', () => {
         expect(toolWorkBounds({ ...ir, profile_calibrated: false }, [], [], true)).toBeNull()
     })
 
+    it('shows measured machine bounds before tool offsets are calibrated', () => {
+        const boundsOnly = {
+            ...ir,
+            profile_calibrated: false,
+            profile_bounds_calibrated: true,
+            applied_offset: [-3, 7],
+            geometry: { ...ir.geometry!, offset_x: null, offset_y: null },
+        }
+        expect(toolWorkBounds(boundsOnly, [30, 40], [10, 20], true)).toEqual([230, 220])
+        expect(toolWorkBounds(boundsOnly, [30, 40], [10, 20], false)).toEqual([-20, -20])
+        expect(toolWorkBounds({ ...boundsOnly, profile_bounds_calibrated: false }, [], [], true)).toBeNull()
+    })
+
     it('builds distinct Aux history series and rejects unattributed physical history on reconnect', () => {
         vi.useFakeTimers()
         vi.stubGlobal('window', { console: { debug: vi.fn() } })

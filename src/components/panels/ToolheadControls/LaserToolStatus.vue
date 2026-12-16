@@ -18,7 +18,7 @@
                 }}
             </div>
             <div v-for="reason in status.blocked_reasons" :key="reason">{{ reason }}</div>
-            <div v-if="status.profile_calibrated && status.geometry">
+            <div v-if="boundsKnown && status.geometry">
                 {{ $t('Panels.LaserToolStatus.MachineRange') }}: X {{ status.geometry.x_min }}…{{
                     status.geometry.x_max
                 }}, Y {{ status.geometry.y_min }}…{{ status.geometry.y_max }} mm
@@ -51,6 +51,10 @@ export default class LaserToolStatus extends Mixins(ControlMixin) {
         return this.$store.getters['printer/getMiscellaneous'].some(
             (entry: { name: string; power: number }) => coolingControls.includes(entry.name) && entry.power > 0
         )
+    }
+
+    get boundsKnown(): boolean {
+        return this.status?.profile_bounds_calibrated ?? this.status?.profile_calibrated ?? false
     }
 }
 </script>

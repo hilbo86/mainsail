@@ -3,6 +3,7 @@ export interface LaserToolStatus {
     requested_tool: string | null
     power_granted: boolean
     profile_calibrated: boolean
+    profile_bounds_calibrated?: boolean
     blocked_reasons: string[]
     temperature_sensors: string[]
     valid_temperature_sensors: string[]
@@ -17,8 +18,8 @@ export interface LaserToolStatus {
         x_max: number
         y_min: number
         y_max: number
-        offset_x: number
-        offset_y: number
+        offset_x: number | null
+        offset_y: number | null
     } | null
 }
 
@@ -63,10 +64,14 @@ export function toolWorkBounds(
     maximum: boolean
 ): number[] | null {
     const p = status?.geometry
-    if (!status?.profile_calibrated || !p) return null
+    if (!status || !(status.profile_bounds_calibrated ?? status.profile_calibrated) || !p) return null
 
     // Keep the workpiece origin and fixed tool correction separate.
-    const baseX = (machine[0] ?? 0) - (gcode[0] ?? 0) - (status.applied_offset[0] ?? 0) - p.offset_x
-    const baseY = (machine[1] ?? 0) - (gcode[1] ?? 0) - (status.applied_offset[1] ?? 0) - p.offset_y
+    // Before offset calibration, show measured limits in the current coordinate
+    // system without forecasting an unknown tool correction.
+    const correctionX = status.profile_calibrated ? (status.applied_offset[0] ?? 0) + (p.offset_x ?? 0) : 0
+    const correctionY = status.profile_calibrated ? (status.applied_offset[1] ?? 0) + (p.offset_y ?? 0) : 0
+    const baseX = (machine[0] ?? 0) - (gcode[0] ?? 0) - correctionX
+    const baseY = (machine[1] ?? 0) - (gcode[1] ?? 0) - correctionY
     return [(maximum ? p.x_max : p.x_min) - baseX, (maximum ? p.y_max : p.y_min) - baseY]
 }
