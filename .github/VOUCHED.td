@@ -16,6 +16,7 @@ bigtreetech
 diehardave
 ghzserg
 hannott
+ityshchenko
 jacrob32
 jimmyjon711 Maintainer from AFC
 jomik
@@ -36,3 +37,4 @@ sindarius
 tetsu97
 weblate
 xtrack33
+yeager
